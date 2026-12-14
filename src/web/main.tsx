@@ -5,6 +5,7 @@ import { RouterProvider } from "react-router";
 import { Toaster } from "sonner";
 import { router } from "./router";
 import "./globals.css";
+import "./lib/install"; // captura cedo o convite de instalação do Android
 
 // Tema por área: painel admin claro (leitura rápida no balcão); cliente e tela da cozinha escuros.
 const applyTheme = (path: string) => {

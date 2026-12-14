@@ -7,6 +7,7 @@ import { resolveBag, useBag } from "@/lib/bag";
 import { normalize, plural } from "@/lib/text";
 import { cn } from "@/lib/utils";
 import { getRecentOrders } from "@/lib/recent-orders";
+import { InstallCard } from "@/components/store/install-card";
 import { StoreHeader } from "@/components/store-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/states";
@@ -94,6 +95,7 @@ export function HomePage() {
           </div>
         )}
 
+        <InstallCard />
         {recent && (
           <Link to={`/pedido/${recent.code}`} className="mt-3 flex min-h-12 items-center gap-3 rounded-card border border-info/30 bg-info-soft px-4 text-sm font-medium text-info">
             <Receipt className="size-5" aria-hidden /> Acompanhar pedido #{recent.shortCode}
@@ -103,7 +105,7 @@ export function HomePage() {
         <div className="pt-4 md:max-w-xl">
           <label htmlFor="busca" className="sr-only">Buscar no cardápio</label>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
+            <Search className="pointer-events-none absolute left-4 top-1/2 z-10 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
             <input
               id="busca"
               type="search"

@@ -170,6 +170,22 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /* Sensação de app: sem atraso de toque duplo, sem seleção acidental em botões */
+  a, button, [role="button"], label, summary {
+    touch-action: manipulation;
+  }
+  button, [role="button"], nav a {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* Instalado na tela inicial: sem "puxar e recarregar" nem rolagem elástica que desloca a página */
+  @media (display-mode: standalone) {
+    html, body {
+      overscroll-behavior-y: none;
+    }
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
