@@ -1,0 +1,11 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+.env
+db/seed/seed.sql
+test-results
+playwright-report
+.DS_Store
+*.local
+.claude/settings.local.json

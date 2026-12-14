@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "burger-house",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // SPA servida como arquivos estáticos (grátis e ilimitado). Só /api/* invoca o Worker.
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/img/*", "/admin", "/admin/*"]
+  },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "burger-house",
+      // Troque pelo id real após `npx wrangler d1 create burger-house` (veja o README)
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "db/migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "IMAGES",
+      // Troque pelo id real após `npx wrangler kv namespace create IMAGES` (veja o README)
+      "id": "00000000000000000000000000000000"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "HUB", "class_name": "RealtimeHub" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RealtimeHub"] }],
+  // Expira Pix vencidos e outras rotinas (a cada minuto)
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": {
+    "APP_URL": "http://localhost:5173",
+    "PAYMENT_PROVIDER": "mercadopago"
+  }
+}

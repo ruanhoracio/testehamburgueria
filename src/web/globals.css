@@ -1,0 +1,298 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/montserrat";
+
+/*
+ * ============================================================
+ *  TOKENS DE TEMA — identidade Brasa Burger. Veja THEME.md.
+ *  Componentes NUNCA usam cores/fontes fixas: só as classes geradas
+ *  a partir destes tokens (bg-primary, text-muted-foreground, font-heading…).
+ *
+ *  Paleta da marca: Vermelho Brasa #DD042E · Vinho #84051E · Carvão #1E1E1E · Gelo #F2F2F2
+ *
+ *  - Padrão (:root)            → tema ESCURO, usado no app do cliente.
+ *  - [data-theme="light"]      → tema CLARO, usado no painel admin (leitura rápida no balcão).
+ * ============================================================
+ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Marca */
+  --color-primary: #dd042e;            /* Vermelho Brasa — branco sobre ele: 5,1:1 */
+  --color-primary-hover: #b8031f;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #3b0912;       /* fundo de destaque (vinho escurecido) */
+  --color-primary-soft-foreground: #ff8597;
+  --color-accent: #ff4a63;             /* vermelho claro para TEXTO sobre fundo escuro (AA) */
+  --color-brand-wine: #84051e;
+  --color-brand-coal: #1e1e1e;
+  --color-brand-ice: #f2f2f2;
+
+  /* Superfícies e texto */
+  --color-background: #121212;
+  --color-foreground: #f2f2f2;
+  --color-surface: #1e1e1e;
+  --color-surface-foreground: #f2f2f2;
+  --color-muted: #2a2a2a;
+  --color-muted-foreground: #b4b4b4;   /* 8:1 sobre surface */
+  --color-border: #2f2f2f;
+  --color-input: #3d3d3d;
+  --color-ring: #ff4a63;
+  --color-overlay: rgb(0 0 0 / 0.7);
+
+  /* Estados (versões claras para ler sobre o escuro) */
+  --color-success: #4ade80;
+  --color-success-foreground: #052e16;
+  --color-success-soft: #10301d;
+  --color-warning: #fbbf24;
+  --color-warning-foreground: #231a02;
+  --color-warning-soft: #362a08;
+  --color-danger: #ff5c70;
+  --color-danger-foreground: #2a0208;
+  --color-danger-soft: #3d0d16;
+  --color-info: #7cb4ff;
+  --color-info-foreground: #071a33;
+  --color-info-soft: #10233f;
+  --color-whatsapp: #128c4b;
+  --color-whatsapp-foreground: #ffffff;
+
+  /* Tipografia: Archivo expandido (títulos, como o "SOCIAL MEDIA" da identidade) + Montserrat (texto) */
+  --font-heading: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Raios */
+  --radius-card: 1.25rem;
+  --radius-button: 0.875rem;
+  --radius-input: 0.75rem;
+  --radius-sheet: 1.75rem;
+  --radius-pill: 9999px;
+
+  /* Sombras */
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-raised: 0 12px 32px rgb(0 0 0 / 0.5);
+  --shadow-sheet: 0 -12px 40px rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 10px 30px rgb(221 4 46 / 0.35);
+}
+
+/* Painel admin: claro, limpo e com contraste alto */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-primary: #dd042e;
+  --color-primary-hover: #b8031f;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #fde8ec;
+  --color-primary-soft-foreground: #84051e;
+  --color-accent: #c0032a;
+
+  --color-background: #f2f2f2;
+  --color-foreground: #1e1e1e;
+  --color-surface: #ffffff;
+  --color-surface-foreground: #1e1e1e;
+  --color-muted: #ebebeb;
+  --color-muted-foreground: #5a5a5a;
+  --color-border: #e0e0e0;
+  --color-input: #cccccc;
+  --color-ring: #dd042e;
+  --color-overlay: rgb(18 18 18 / 0.55);
+
+  --color-success: #15803d;
+  --color-success-foreground: #ffffff;
+  --color-success-soft: #dcfce7;
+  --color-warning: #a16207;
+  --color-warning-foreground: #ffffff;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #c0032a;
+  --color-danger-foreground: #ffffff;
+  --color-danger-soft: #fde8ec;
+  --color-info: #1d4ed8;
+  --color-info-foreground: #ffffff;
+  --color-info-soft: #dbeafe;
+
+  --shadow-card: 0 1px 2px rgb(30 30 30 / 0.06), 0 2px 8px rgb(30 30 30 / 0.05);
+  --shadow-raised: 0 6px 20px rgb(30 30 30 / 0.12);
+  --shadow-sheet: 0 -8px 32px rgb(30 30 30 / 0.18);
+  --shadow-glow: 0 6px 18px rgb(221 4 46 / 0.25);
+}
+
+/* Liga os tokens às utilidades do Tailwind (bg-primary, rounded-card, shadow-card, font-heading…) */
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-primary-soft-foreground: var(--color-primary-soft-foreground);
+  --color-accent: var(--color-accent);
+  --color-brand-wine: var(--color-brand-wine);
+  --color-brand-coal: var(--color-brand-coal);
+  --color-brand-ice: var(--color-brand-ice);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-surface: var(--color-surface);
+  --color-surface-foreground: var(--color-surface-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+  --color-input: var(--color-input);
+  --color-ring: var(--color-ring);
+  --color-overlay: var(--color-overlay);
+  --color-success: var(--color-success);
+  --color-success-foreground: var(--color-success-foreground);
+  --color-success-soft: var(--color-success-soft);
+  --color-warning: var(--color-warning);
+  --color-warning-foreground: var(--color-warning-foreground);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-danger: var(--color-danger);
+  --color-danger-foreground: var(--color-danger-foreground);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-info: var(--color-info);
+  --color-info-foreground: var(--color-info-foreground);
+  --color-info-soft: var(--color-info-soft);
+  --color-whatsapp: var(--color-whatsapp);
+  --color-whatsapp-foreground: var(--color-whatsapp-foreground);
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
+
+  --radius-card: var(--radius-card);
+  --radius-button: var(--radius-button);
+  --radius-input: var(--radius-input);
+  --radius-sheet: var(--radius-sheet);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+  --shadow-sheet: var(--shadow-sheet);
+  --shadow-glow: var(--shadow-glow);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+    font-stretch: 112%;
+    font-weight: 800;
+  }
+  /* Foco visível e consistente em toda a interface */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  * {
+    border-color: var(--color-border);
+  }
+}
+
+/* Título de impacto da marca: Archivo expandido Black, caixa alta (ex.: "O VERDADEIRO SABOR DO CHURRASCO") */
+@utility font-display {
+  font-family: var(--font-heading);
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+/* Tailwind v4 posiciona com a propriedade `translate`; a animação usa `transform`, então não conflita */
+@keyframes sheet-in { from { transform: translateY(16px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes blink { 50% { opacity: .35 } }
+@utility animate-blink { animation: blink 1s step-start infinite; }
+
+/* ============ Impressão da comanda (térmica 80 mm) ============ */
+:root { --color-print-ink: #000000; --font-print: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+#print-root { display: none; }
+/* ============================================================
+ *  EFEITOS DA MARCA (app do cliente). Todos respeitam "reduzir movimento".
+ * ============================================================ */
+
+/* Textura de grão sobre a página inteira (dá o acabamento "impresso" da identidade) */
+.brand-grain { position: relative; isolation: isolate; }
+.brand-grain::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 110% -10%, rgb(221 4 46 / .16), transparent 60%),
+    radial-gradient(50rem 36rem at -20% 40%, rgb(132 5 30 / .14), transparent 60%),
+    var(--color-background);
+}
+.brand-grain::after {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Faixa diagonal de "brasa" usada em fundos de destaque */
+.brand-stripes {
+  background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / .035) 0 2px, transparent 2px 14px);
+}
+
+/* Faíscas subindo (hero do cardápio) */
+.embers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.embers i {
+  position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 9999px;
+  background: #ff7a3d; box-shadow: 0 0 6px 2px rgb(255 90 40 / .7); opacity: 0;
+}
+@keyframes ember-rise {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0 }
+  10% { opacity: .95 }
+  70% { opacity: .6 }
+  100% { transform: translate3d(var(--dx, 20px), -260px, 0) scale(.3); opacity: 0 }
+}
+
+/* Chama que "respira" (marca d'água do hero) */
+@keyframes flame-breathe {
+  0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 24px rgb(221 4 46 / .35)) }
+  50% { transform: scale(1.05) rotate(2deg); filter: drop-shadow(0 0 48px rgb(221 4 46 / .6)) }
+}
+
+/* Entrada dos cartões quando aparecem na tela */
+@keyframes rise-in { from { opacity: 0; transform: translateY(24px) scale(.98) } to { opacity: 1; transform: none } }
+/* Sacola "pulando" quando entra um item */
+@keyframes bag-bump { 0% { transform: scale(1) } 30% { transform: scale(1.04) } 60% { transform: scale(.98) } 100% { transform: scale(1) } }
+/* Brilho que passa pelo botão principal */
+@keyframes shine { from { transform: translateX(-120%) skewX(-20deg) } to { transform: translateX(320%) skewX(-20deg) } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .embers i { animation: ember-rise var(--t, 6s) linear var(--d, 0s) infinite; }
+  .flame-breathe { animation: flame-breathe 4.5s ease-in-out infinite; transform-origin: 50% 90%; }
+  .bag-bump { animation: bag-bump .45s ease-out; }
+  .shine::after {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 30%; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / .28), transparent);
+    animation: shine 3.6s ease-in-out 1.2s infinite;
+  }
+  .reveal-up { animation: rise-in .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--delay, 0ms); }
+  @supports (animation-timeline: view()) {
+    .reveal-on-scroll { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+}
+
+@media print {
+  @page { size: 80mm auto; margin: 0; }
+  body > *:not(#print-root) { display: none !important; }
+  body { background: none !important; }
+  #print-root { display: block !important; }
+  .ticket { width: 72mm; margin: 0 4mm; padding: 2mm 0 6mm; font-family: var(--font-print); font-size: 12px; line-height: 1.35; color: var(--color-print-ink); }
+  .ticket hr { border: 0; border-top: 1px dashed var(--color-print-ink); margin: 2mm 0; }
+  .ticket p { margin: 0; }
+  .ticket .t-center { text-align: center; }
+  .ticket .t-bold { font-weight: 700; }
+  .ticket .t-lg { font-size: 14px; }
+  .ticket .t-xl { font-size: 22px; }
+  .ticket .t-row { display: flex; justify-content: space-between; gap: 2mm; }
+  .ticket .t-item { margin-bottom: 1.5mm; white-space: pre-wrap; }
+}

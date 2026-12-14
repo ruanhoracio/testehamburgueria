@@ -1,0 +1,1 @@
+ALTER TABLE `store_settings` ADD `pay_pix_offline` integer DEFAULT true NOT NULL;
