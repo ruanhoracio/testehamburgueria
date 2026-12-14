@@ -156,8 +156,11 @@ insert("coupons", { id: "cp_bemvindo", code: "BEMVINDO10", type: "percent", valu
 insert("coupons", { id: "cp_frete", code: "DESCONTO5", type: "fixed", value: brl(5), min_order_cents: brl(50), valid_from: null, valid_until: null, max_uses: null, uses: 0, active: true, created_at: now });
 
 // ---------- equipe (troque as senhas após o primeiro login — veja o README) ----------
-insert("users", { id: "u_admin", email: "admin@burgerhouse.local", name: "Administrador", password_hash: await hashPassword("BurgerAdmin#2026"), role: "admin", active: true, created_at: now });
-insert("users", { id: "u_staff", email: "atendente@burgerhouse.local", name: "Atendente", password_hash: await hashPassword("BurgerEquipe#2026"), role: "staff", active: true, created_at: now });
+// Em produção, passe senhas novas por SEED_ADMIN_PASSWORD / SEED_STAFF_PASSWORD (o README só documenta as de desenvolvimento)
+const adminPassword = process.env.SEED_ADMIN_PASSWORD || "BurgerAdmin#2026";
+const staffPassword = process.env.SEED_STAFF_PASSWORD || "BurgerEquipe#2026";
+insert("users", { id: "u_admin", email: "admin@burgerhouse.local", name: "Administrador", password_hash: await hashPassword(adminPassword), role: "admin", active: true, created_at: now });
+insert("users", { id: "u_staff", email: "atendente@burgerhouse.local", name: "Atendente", password_hash: await hashPassword(staffPassword), role: "staff", active: true, created_at: now });
 
 // ---------- pedidos de exemplo ----------
 const MIN = 60_000;

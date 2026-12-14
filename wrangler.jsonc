@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "burger-house",
+  "name": "cardapio",
   "main": "src/worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -14,17 +14,15 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "burger-house",
-      // Troque pelo id real após `npx wrangler d1 create burger-house` (veja o README)
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "brasa-burger",
+      "database_id": "c0db8090-d233-4673-a09a-761ea4e79209",
       "migrations_dir": "db/migrations"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "IMAGES",
-      // Troque pelo id real após `npx wrangler kv namespace create IMAGES` (veja o README)
-      "id": "00000000000000000000000000000000"
+      "id": "808430b2581543dea4db2de4e3c23b92"
     }
   ],
   "durable_objects": {
@@ -34,7 +32,7 @@
   // Expira Pix vencidos e outras rotinas (a cada minuto)
   "triggers": { "crons": ["* * * * *"] },
   "vars": {
-    "APP_URL": "http://localhost:5173",
+    "APP_URL": "https://cardapio.brasaburger.workers.dev",
     "PAYMENT_PROVIDER": "mercadopago"
   }
 }

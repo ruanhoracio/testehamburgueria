@@ -258,16 +258,18 @@ Não precisa de cartão de crédito.
    ```
 2. Crie o banco e o namespace das fotos:
    ```bash
-   npx wrangler d1 create burger-house
+   npx wrangler d1 create brasa-burger
    npx wrangler kv namespace create IMAGES
    ```
    Copie os ids exibidos para `database_id` (bloco `d1_databases`) e `id` (bloco `kv_namespaces`) no `wrangler.jsonc`.
-3. Aplique as migrations e o seed (o seed só na primeira vez):
+3. Aplique as migrations e o seed (o seed só na primeira vez). **Em produção, passe senhas novas** para o admin e o atendente
+   (as deste README são públicas):
    ```bash
    npm run db:migrate:remote
-   npm run db:seed:remote
+   SEED_ADMIN_PASSWORD='senha-forte-1' SEED_STAFF_PASSWORD='senha-forte-2' npm run db:seed:remote
    ```
-4. Em `wrangler.jsonc`, troque `APP_URL` para a URL final, por exemplo `https://burger-house.<sua-conta>.workers.dev` ou o seu domínio.
+4. Em `wrangler.jsonc`, troque `APP_URL` para a URL final, por exemplo `https://cardapio.<sua-conta>.workers.dev` ou o seu domínio.
+   Para rodar localmente, o `.dev.vars` sobrescreve com `APP_URL=http://localhost:5173` (veja o `.env.example`).
 5. Cadastre os segredos do Mercado Pago (veja [Produção](#3-produção)).
 6. Publique:
    ```bash
@@ -276,7 +278,9 @@ Não precisa de cartão de crédito.
 7. Entre em `/admin`, troque as senhas do seed e ajuste **Configurações** (nome, logo, WhatsApp, horários, bairros e taxas).
 8. Cadastre o webhook com a URL final.
 
-**Domínio próprio:** no painel da Cloudflare, abra **Workers & Pages → burger-house → Settings → Domains & Routes → Add → Custom domain** e atualize o `APP_URL`.
+**Publicado hoje em:** https://cardapio.brasaburger.workers.dev (admin em `/admin`). As senhas de produção ficam só no computador de quem publicou, em `.seed-credentials.local` (fora do git).
+
+**Domínio próprio:** no painel da Cloudflare, abra **Workers & Pages → cardapio → Settings → Domains & Routes → Add → Custom domain** e atualize o `APP_URL`.
 
 **Atualizar depois:** `npm run deploy`. Se o schema mudou, rode `npm run db:migrate:remote` antes.
 
